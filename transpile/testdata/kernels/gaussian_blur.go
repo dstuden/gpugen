@@ -1,7 +1,8 @@
 package kernels
 
 //gpu:kernel
-func GaussianBlur(id uint32, w uint32, h uint32, radius int32, weights []float32, src []uint32, dst []uint32) {
+func GaussianBlur(id uint32, w, h uint32, weights []float32, src, dst []uint32) {
+	radius := int32(len(weights)) / 2
 	x := int32(id % w)
 	y := int32(id / w)
 	maxX := int32(w) - 1

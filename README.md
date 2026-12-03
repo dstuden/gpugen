@@ -6,7 +6,7 @@ Translates Go functions marked `//gpu:kernel` into WGSL compute shaders.
 //go:generate go run github.com/dstuden/gpugen/cmd/gpugen
 
 //gpu:kernel
-func Saxpy(id uint32, a float32, x []float32, y []float32) {
+func ScaleAdd(id uint32, a float32, x []float32, y []float32) {
     y[id] = a*x[id] + y[id]
 }
 ```

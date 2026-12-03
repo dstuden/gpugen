@@ -4,18 +4,42 @@ struct Params {
     gpu_n: u32,
     w: u32,
     h: u32,
-    radius: i32,
 }
 
 @group(0) @binding(0) var<uniform> params: Params;
-@group(0) @binding(1) var<storage, read_write> weights: array<f32>;
-@group(0) @binding(2) var<storage, read_write> src: array<u32>;
+@group(0) @binding(1) var<storage, read> weights: array<f32>;
+@group(0) @binding(2) var<storage, read> src: array<u32>;
 @group(0) @binding(3) var<storage, read_write> dst: array<u32>;
 
 @compute @workgroup_size(64)
-fn GaussianBlur(@builtin(global_invocation_id) gpu_gid: vec3<u32>) {
-    let id = gpu_gid.x;
+fn GaussianBlur(@builtin(global_invocation_id) gpu_gid: vec3<u32>, @builtin(num_workgroups) gpu_nwg: vec3<u32>) {
+    var id = gpu_gid.x + gpu_gid.y * gpu_nwg.x * 64u;
     if id >= params.gpu_n {
         return;
     }
+    var w = params.w;
+    var h = params.h;
+    var radius: i32 = (i32(arrayLength(&weights)) / 2i);
+    var x: i32 = i32((id % w));
+    var y: i32 = i32((id / w));
+    var maxX: i32 = (i32(w) - 1i);
+    var maxY: i32 = (i32(h) - 1i);
+    var r: f32;
+    var g: f32;
+    var b: f32;
+    var a: f32;
+    for (var dy: i32 = -radius; (dy <= radius); dy++) {
+        var ny: i32 = min(max((y + dy), 0i), maxY);
+        var wy: f32 = weights[(dy + radius)];
+        for (var dx: i32 = -radius; (dx <= radius); dx++) {
+            var nx: i32 = min(max((x + dx), 0i), maxX);
+            var k: f32 = (wy * weights[(dx + radius)]);
+            var p: u32 = src[((ny * i32(w)) + nx)];
+            r += (k * f32((p & 255u)));
+            g += (k * f32(((p >> 8u) & 255u)));
+            b += (k * f32(((p >> 16u) & 255u)));
+            a += (k * f32((p >> 24u)));
+        }
+    }
+    dst[id] = (((min(u32((r + 0.5f)), 255u) | (min(u32((g + 0.5f)), 255u) << 8u)) | (min(u32((b + 0.5f)), 255u) << 16u)) | (min(u32((a + 0.5f)), 255u) << 24u));
 }

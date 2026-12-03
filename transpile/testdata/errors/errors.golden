@@ -1,0 +1,32 @@
+errors.go:33: //gpu:kernel must directly precede a function declaration
+errors.go:37: malformed directive; did you mean //gpu:kernel?
+errors.go:40: malformed directive; did you mean //gpu:kernel?
+errors.go:10: Method is a method; kernels must be plain functions
+errors.go:13: Returns returns values; write results into a slice parameter instead
+errors.go:16: Generic is generic; kernels can't have type parameters
+errors.go:19: Variadic is variadic; kernels can't be
+errors.go:22: NoParams needs a body and the thread index (id uint32) as its first parameter
+errors.go:25: parameter 2 of Unnamed needs a name
+errors.go:28: first parameter id must be the thread index of type uint32, not int32
+errors.go:31: parameter n: int is 64-bit on the host; use int32 or uint32
+errors.go:31: parameter f: float64 is 64-bit; use float32
+errors.go:31: parameter b: bool isn't supported; use uint32 (0 or 1)
+errors.go:31: parameter bs: element type byte is narrower than 32 bits; use int32 or uint32
+errors.go:31: parameter m: map[int]int isn't supported; use float32, uint32, int32 or a slice of them
+errors.go:31: parameter a: [4]float32 isn't supported; use float32, uint32, int32 or a slice of them
+errors.go:45: f has type func(); kernels support float32, uint32, int32, int and bool
+errors.go:46: calling f isn't supported in kernels
+errors.go:47: calling helper isn't supported in kernels
+errors.go:48: package-level variable global can't be used in a kernel; pass it as a parameter
+errors.go:49: d has type float64; kernels support float32, uint32, int32, int and bool
+errors.go:51: s has type []float32; kernels support float32, uint32, int32, int and bool
+errors.go:53: assigning several values at once isn't supported in kernels
+errors.go:54: assigning several values at once isn't supported in kernels
+errors.go:55: go statements aren't supported in kernels
+errors.go:56: defer isn't supported in kernels
+errors.go:57: p has type *float32; kernels support float32, uint32, int32, int and bool
+errors.go:59: t has type T; kernels support float32, uint32, int32, int and bool
+errors.go:61: str has type string; kernels support float32, uint32, int32, int and bool
+errors.go:64: range with = isn't supported in kernels; use :=
+errors.go:70: fallthrough isn't supported in kernels
+errors.go:74: labels aren't supported in kernels

@@ -4,11 +4,9 @@ import "math"
 
 //go:generate go run github.com/dstuden/gpugen/cmd/gpugen
 
-// GaussianBlur blurs pixel id of src into dst. Pixels are packed RGBA with R
-// in the low byte. weights has 2*radius+1 entries that sum to 1.
-//
 //gpu:kernel
-func GaussianBlur(id uint32, w uint32, h uint32, radius int32, weights []float32, src []uint32, dst []uint32) {
+func GaussianBlur(id uint32, w, h uint32, weights []float32, src, dst []uint32) {
+	radius := int32(len(weights)) / 2
 	x := int32(id % w)
 	y := int32(id / w)
 	maxX := int32(w) - 1
@@ -35,7 +33,6 @@ func GaussianBlur(id uint32, w uint32, h uint32, radius int32, weights []float32
 		min(uint32(a+0.5), 255)<<24
 }
 
-// gaussianWeights returns 2*ceil(3*sigma)+1 normalized Gaussian weights.
 func gaussianWeights(sigma float64) []float32 {
 	if sigma <= 0 {
 		return []float32{1}

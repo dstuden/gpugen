@@ -14,7 +14,9 @@ func blur(t *testing.T, w, h uint32, weights []float32, src []uint32) []uint32 {
 		t.Fatalf("src has %d pixels, want %d", len(src), w*h)
 	}
 	dst := make([]uint32, len(src))
-	blurCPU(w, h, weights, src, dst)
+	if err := blurCPU(w, h, weights, src, dst); err != nil {
+		t.Fatal(err)
+	}
 	return dst
 }
 
